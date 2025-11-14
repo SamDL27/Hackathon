@@ -64,17 +64,44 @@ router.post('/login',async(req,res)=>{
     })
 })
 
-router.put('/login/edit', async(req,res)=>{
- const { first_name, last_name, mobile } = req.body
- const user_id = req.user_id
-     const sql = `UPDATE users SET first_name=?, last_name=?, mobile=? WHERE user_id = ?`
-   pool.query(
+ router.get('/profile', (req, res) => {
+  const sql = `SELECT first_name, last_name, mobile, email FROM users WHERE user_id = ?`
+  pool.query(sql, [req.headers.user_id], (error,data) => {
+    res.send(result.createResult(data))
+  })
+})
+
+router.put('/profile', (req, res) => {
+  const { first_name, last_name, mobile } = req.body
+  const sql = `UPDATE users SET first_name=?, last_name=?, mobile=? WHERE user_id = ?`
+  pool.query(
     sql,
     [first_name, last_name, mobile, req.headers.user_id],
     (error, data) => {
-      res.send(result.createResult(error, data))
+      res.send(result.createResult(data))
     }
   )
 })
 
+/*router.put('/login/password',async(req,res)=>{
+
+    const {email} = req.body
+    const sql = `SELECT * from users where email = ?`
+    pool.query(sql,[email],(error,data)=>{
+
+        if(data!= ''){
+
+            const dbuser = data[0]
+            const pass = dbuser.password
+            
+        }
+    })
+})*/
+
 module.exports = router
+
+
+
+
+    
+ 

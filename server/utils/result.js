@@ -9,8 +9,8 @@ if(data){
 }
 
 else 
-    result.status = "error"
-result.data= error
+    {result.status = "error"
+result.data= error}
 
 return result;
 
